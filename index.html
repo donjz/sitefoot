@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeBandz Store - Football Vintage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-white">
+
+    <!-- Header -->
+    <nav class="bg-black border-b-4 border-green-400 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-green-400 text-black flex items-center justify-center text-3xl rounded-full rotate-12">⚽</div>
+                <h1 class="text-3xl font-bold tracking-wider">FREEBANDZ</h1>
+            </div>
+
+            <div class="hidden md:flex gap-8 text-sm">
+                <a href="#maillots" class="hover:text-green-400">MAILLOTS</a>
+                <a href="#posters" class="hover:text-green-400">POSTERS</a>
+                <a href="#crampons" class="hover:text-green-400">CRAMPONS</a>
+            </div>
+
+            <button onclick="ouvrirPanier()" class="flex items-center gap-2 bg-zinc-900 px-5 py-3 rounded-2xl border border-green-400/50 hover:border-green-400">
+                <i class="fas fa-shopping-cart"></i>
+                Panier (<span id="compteur-panier">0</span>)
+            </button>
+        </div>
+    </nav>
+
+    <header class="h-screen bg-cover bg-center flex items-center" style="background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.8)), url('https://picsum.photos/id/1015/2000/1200');">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h1 class="text-6xl md:text-7xl font-bold mb-4">LE FOOT D'AUTREFOIS</h1>
+            <p class="text-xl text-gray-300">Maillots légendaires • Posters cultes • Crampons mythiques</p>
+        </div>
+    </header>
+
+    <!-- Maillots -->
+    <section id="maillots" class="py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">MAILLOTS RÉTRO</h2>
+            <div id="maillots-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Posters -->
+    <section id="posters" class="py-16 bg-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">POSTERS LÉGENDAIRES</h2>
+            <div id="posters-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Crampons -->
+    <section id="crampons" class="py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">CRAMPONS RÉTRO</h2>
+            <div id="crampons-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Panier -->
+    <div id="panier-modal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center">
+        <div class="bg-zinc-900 w-full max-w-md mx-4 rounded-3xl p-6">
+            <div class="flex justify-between mb-6">
+                <h3 class="text-2xl">Mon Panier</h3>
+                <button onclick="fermerPanier()" class="text-3xl leading-none">×</button>
+            </div>
+            
+            <div id="panier-contenu" class="space-y-5"></div>
+
+            <div class="mt-8 pt-6 border-t border-zinc-700">
+                <div class="flex justify-between text-xl mb-6">
+                    <span>Total</span>
+                    <span id="total-prix" class="font-bold">0 €</span>
+                </div>
+                <button onclick="validerCommande()" class="w-full bg-green-400 text-black py-4 rounded-2xl font-medium">
+                    Valider la commande
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
